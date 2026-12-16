@@ -167,6 +167,45 @@ pre b{background:var(--lf);font-weight:500;border-radius:4px;padding:0 3px}
 .dochub li a{font-weight:700}
 .dochub li span{display:block;font-size:15px;margin-top:3px;line-height:1.3}
 
+/* Recommended */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:8px 0 32px}
+.phase{position:relative;background:var(--white);border:2px solid var(--fir);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px}
+.phase:not(:last-child)::after{content:"→";position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-weight:700;font-size:22px}
+.phase .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.phase .icon{width:52px;height:52px;flex-basis:52px}
+.phase h3{margin:0}
+.phase p{margin:0;line-height:1.3}
+.phase.go{background:var(--lf)}
+.outcomes{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 10px;padding-top:12px;border-top:1px solid var(--n3);margin-top:2px}
+.outcomes span.l{font-weight:700;font-size:15px;line-height:1.2}
+.outcomes .tag{white-space:nowrap;justify-self:end}
+.assure{background:var(--fir);color:var(--white);border-radius:var(--r);padding:36px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:24px}
+.assure .icon{width:72px;height:72px;flex-basis:72px;background:var(--lf);border-radius:var(--r-sm);padding:12px}
+.assure p{font-size:clamp(19px,2.2vw,24px);margin:0;line-height:1.25}
+.assure b{color:var(--lf)}
+.flexcard{background:var(--white);border:2px solid var(--fir);border-radius:var(--r);padding:24px;display:flex;gap:14px;align-items:flex-start}
+.flexcard .icon{width:40px;height:40px;flex-basis:40px}
+.flexcard .term{margin-bottom:4px}
+.flexcard p{margin:0;line-height:1.3;font-size:16px}
+
+/* Customer examples */
+.cust{background:var(--white);border:2px solid var(--fir);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:18px}
+.cust-head{display:flex;gap:16px;align-items:flex-start}
+.cust-head .icon{width:72px;height:72px;flex-basis:72px;border-radius:var(--r-sm);padding:12px;border:2px solid var(--fir)}
+.cust-head h3{margin:6px 0 0}
+.cust .row{border-top:1px solid var(--n3);padding-top:14px}
+.cust .row .eyebrow{margin-bottom:6px;font-size:13px}
+.cust .row p{margin:0;line-height:1.3}
+.cust .row.honour{background:var(--n3);border:0;border-radius:var(--r-sm);padding:16px 18px}
+@media (max-width:900px){
+  .phases{grid-template-columns:1fr;gap:34px}
+  .phase:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-31px;transform:translateX(-50%)}
+}
+@media (max-width:600px){
+  .assure{grid-template-columns:1fr;padding:26px}
+  .cust{padding:22px}
+  .cust-head{flex-direction:column}
+}
 footer{background:var(--n3);padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 
@@ -232,6 +271,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <a class="btn primary" href="#option-1">Option 1: Default</a>
           <a class="btn" href="#option-2">Option 2: Custom</a>
           <a class="btn" href="#compare">Compare side by side</a>
+          <a class="btn" href="#recommended">Our recommendation</a>
         </div>
       </div>
       <div class="hero-card">
@@ -529,16 +569,91 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   </div>
 </section>
 
-<!-- ============ COMING NEXT ============ -->
-<section style="padding-top:0">
+<!-- ============ RECOMMENDED ============ -->
+<section id="recommended" class="bg-n3">
   <div class="wrap">
-    <div class="coming">
-      <div class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><g fill="#08251a" clip-path="url(#a)"><path d="M383.583 393.503q-29.476-14.964-60.373-22.449-30.897-7.484-62.274-7.484t-62.274 7.484q-30.897 7.485-60.373 22.449-14.296 7.215-22.66 20.998-8.364 13.785-8.363 30.76v15.473q0 17.405 11.516 28.949 11.516 11.54 28.89 11.54H374.2q17.375 0 28.89-11.54 11.516-11.544 11.516-28.949v-15.473q0-16.975-8.363-30.76-8.364-13.783-22.66-20.998m-122.647-68.485q31.628 0 53.533-21.95 21.906-21.945 21.906-53.643c0-21.132-7.302-39.01-21.906-53.643q-21.905-21.95-53.533-21.95-31.627 0-53.533 21.95-21.905 21.95-21.905 53.643c0 21.129 7.302 39.013 21.905 53.643q21.906 21.95 53.533 21.95"/><path d="M599 100.526C599 45.007 554.085 0 498.679 0c-46.622 0-85.814 31.87-97.068 75.055H57.776C25.449 75.055-1 101.558-1 133.951v407.153C-1 573.497 25.449 600 57.776 600h406.321c32.326 0 58.775-26.503 58.775-58.896V198.102C566.589 187.254 599 147.685 599 100.526M464.097 553H57.776c-6.436 0-11.872-5.448-11.872-11.896V133.951c0-6.448 5.436-11.896 11.871-11.896h342.898c8.238 37.826 37.72 67.695 75.295 76.409v342.64c0 6.448-5.436 11.896-11.871 11.896m97.606-459.727-27.967 24.214 8.317 35.911q1.151 5.238-3.278 8.298-4.426 3.063-8.772.309l-31.324-19.147-31.324 19.147q-4.347 2.754-8.771-.309-4.43-3.06-3.278-8.298l8.316-35.911-27.966-24.214q-4.072-3.638-2.392-8.567 1.682-4.93 7.178-5.372l36.553-3.094 14.422-33.701q2.034-4.797 7.262-4.797t7.262 4.797l14.422 33.7 36.553 3.095q5.497.442 7.178 5.372t-2.391 8.567"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h600v600H0z"/></clipPath></defs></svg></div>
-      <div>
-        <div class="eyebrow" style="margin-bottom:8px">Coming next</div>
-        <h3>Customer success stories</h3>
-        <p style="margin:0">Real examples of Configured Commerce customers using each option to honour their custom catalogues and grow with AI recommendations.</p>
+    <div class="eyebrow">Our recommendation</div>
+    <h2>Start with Option 1. Switch only if you need to.</h2>
+    <p class="lede" style="margin-bottom:28px">For Configured Commerce customers, we recommend starting with the default restriction-group filtering. It's the quickest way to go live, and the Restriction Groups you already maintain stay in charge from day one.</p>
+
+    <div class="phases">
+      <div class="phase go">
+        <div class="top"><div class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><path fill="#08251a" d="M184.219 509.941a761 761 0 0 1-16.895-57.805 513 513 0 0 1-11.164-59.276l-41.092 28.017q-2.225 1.604-3.341 3.692-1.109 2.089-1.109 4.662v107.115q0 1.612 1.109 2.256 1.116.635 2.39 0zm107.25-446.906q-44.788 50.312-67.497 116.045t-22.709 140.654q0 51.09 9.097 99.122t23.982 84.979h132.316q14.886-36.948 23.982-84.979t9.097-99.122q0-74.92-22.709-140.654T309.531 63.035q-2.159-2.19-4.259-3.283-2.101-1.086-4.772-1.086t-4.772 1.086q-2.1 1.095-4.259 3.283m9.031 265.379q-24.106 0-41.001-17.058-16.887-17.066-16.887-41.416t16.887-41.416q16.894-17.058 41.001-17.058t41.001 17.058q16.887 17.065 16.887 41.416t-16.887 41.416q-16.894 17.058-41.001 17.058m116.281 181.845 70.102 28.66q1.275.644 2.39-.159 1.109-.801 1.109-2.414v-106.79q0-2.572-1.109-4.819-1.116-2.256-3.341-3.86L444.84 392.86a520 520 0 0 1-11.164 59.443 751 751 0 0 1-16.895 57.956M322.952 8.546q63.744 59.501 95.069 139.501 31.334 80.001 31.334 179.723 0 1.93.158 4.018a20.3 20.3 0 0 1-.158 4.336l63.421 42.919q12.785 8.229 20.005 21.82 7.22 13.59 7.219 28.693v140.012q0 15.938-13.198 24.993-13.199 9.063-28.151 3.024l-106.679-43.63H208.706l-106.68 43.304q-14.943 6.039-27.985-3.015Q61 585.18 61 569.25V429.231q0-15.103 7.062-28.686 7.055-13.591 19.848-21.819l63.735-42.92v-8.036q0-99.722 31.334-179.723 31.325-80 95.069-139.501 4.829-4.177 10.651-6.366Q294.521 0 300.5 0q5.98 0 11.801 2.18 5.822 2.19 10.651 6.366"/></svg></div><span class="tag">Day one</span></div>
+        <h3>Launch with Option 1</h3>
+        <p>Turn on the integration and keep Configured Commerce's default restriction-group filtering. Set each widget to request <b>around 30 products</b> for a carousel that shows about 10, so a full set is left to display after restricted items are filtered out.</p>
       </div>
+      <div class="phase">
+        <div class="top"><div class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><g fill="#08251a" clip-path="url(#a)"><path d="M592.354 43.878q7.012-7.037 7.329-17.597.316-10.551-6.806-18.206-7.646-7.97-18.326-8.074-10.679-.095-18.334 7.552L376.157 187.62q-2.966 2.966-7.586 2.966t-7.585-2.966l-85.646-85.654q-8.545-9.249-20.194-13.492-11.65-4.242-23.717-4.242a65.7 65.7 0 0 0-23.332 4.242q-11.262 4.243-20.58 13.492L7.646 281.838q-7.013 7.038-7.33 17.597Q0 309.987 7.123 317.641q7.646 7.972 18.326 8.075 10.68.093 18.334-7.552l180.06-180.068q2.966-2.966 7.586-2.966t7.585 2.966l85.646 85.654q9.318 8.477 20.58 13.105 11.264 4.629 23.331 4.629 12.069 0 23.718-4.629t20.194-13.105zM437.151 332.341q-10.928 0-18.325 7.397-7.398 7.39-7.397 18.317v216.231q0 10.928 7.388 18.317 7.38 7.397 18.317 7.397 10.928 0 18.326-7.397 7.397-7.39 7.397-18.317V358.055q0-10.928-7.388-18.317-7.38-7.397-18.318-7.397m155.46-129.745q-7.38-7.398-18.317-7.398-10.928 0-18.325 7.398-7.398 7.388-7.398 18.317v353.373q0 10.928 7.389 18.317Q563.34 600 574.277 600q10.928 0 18.326-7.397 7.397-7.39 7.397-18.317V220.913q0-10.93-7.389-18.317M25.723 469.484q-10.928 0-18.326 7.397Q0 484.271 0 495.198v79.088q0 10.928 7.389 18.317Q14.769 600 25.706 600q10.928 0 18.325-7.397 7.398-7.39 7.398-18.317v-79.088q0-10.928-7.389-18.317-7.38-7.397-18.317-7.397m274.286-85.714q-10.93 0-18.326 7.397-7.398 7.389-7.397 18.317v164.802q0 10.928 7.388 18.317 7.38 7.397 18.317 7.397 10.93 0 18.326-7.397 7.398-7.39 7.397-18.317V409.484q0-10.928-7.388-18.317-7.38-7.397-18.317-7.397m-137.143-68.572q-10.93 0-18.326 7.398-7.398 7.388-7.397 18.317v233.373q0 10.928 7.388 18.317 7.38 7.397 18.318 7.397 10.928 0 18.325-7.397 7.397-7.39 7.397-18.317V340.913q0-10.93-7.388-18.317-7.38-7.398-18.317-7.398"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h600v600H0z"/></clipPath></defs></svg></div><span class="tag">First ~2 months</span></div>
+        <h3>Let it learn, and measure</h3>
+        <p>Give the AI time to learn from real buying behaviour. Track whether carousels show a full set of products for your most restricted customers, and whether recommendations are earning clicks and orders.</p>
+      </div>
+      <div class="phase">
+        <div class="top"><div class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><g fill="#08251a" clip-path="url(#a)"><path d="M326.041 46.642c30.97-.006 60.768 6.01 89.148 18.006 28.394 11.989 53.535 29.235 75.23 51.588l12.668 13.046h-58.669c-3.369.004-6.275.582-8.949 1.686-2.67 1.11-5.146 2.763-7.551 5.155-2.398 2.402-4.054 4.875-5.167 7.541-1.106 2.67-1.685 5.572-1.689 8.935.004 3.366.584 6.27 1.689 8.941 1.113 2.667 2.769 5.14 5.166 7.541 2.405 2.393 4.882 4.046 7.552 5.156 2.674 1.104 5.58 1.682 8.949 1.686h96.71c4.031-.004 7.538-.691 10.744-2.006 3.202-1.321 6.144-3.284 8.957-6.083 2.806-2.809 4.772-5.747 6.096-8.945 1.316-3.201 2.005-6.702 2.009-10.726V51.615c-.004-3.364-.583-6.266-1.689-8.935-1.112-2.666-2.768-5.14-5.166-7.54-2.404-2.392-4.881-4.045-7.552-5.156-2.676-1.104-5.584-1.683-8.956-1.687-6.434.011-12.178 1.41-17.659 4.254-1.783.933-2.986 1.897-3.792 2.807-.805.92-1.265 1.776-1.578 2.856-.203.722-.327 1.56-.327 2.58v42.127l-12.898-11.745c-25.49-23.207-53.889-40.823-85.35-52.968C392.492 6.064 359.823.004 325.766 0c-24.329.001-47.65 3.058-70.034 9.156-22.359 6.099-43.595 15.288-63.781 27.612l-.188.115-.19.102c-2.922 1.57-5.249 3.515-7.204 5.971-1.948 2.458-3.53 5.469-4.701 9.223-.9 2.9-1.309 5.569-1.31 8.078.001 1.946.246 3.802.736 5.635.487 1.814 1.22 3.61 2.238 5.43 1.724 2.922 3.685 5.109 5.939 6.793 2.275 1.69 4.884 2.906 8.091 3.665 2.039.48 3.995.708 5.908.709a24.2 24.2 0 0 0 6.288-.833c2.07-.553 4.168-1.394 6.319-2.561 16.441-10.34 34.159-18.333 53.085-23.947 19.108-5.671 38.832-8.508 59.079-8.507M600 285.078q0-5.06-.207-10.148l-.016-.401.024-.393q.057-.908.057-1.766c-.005-3.269-.585-6.055-1.69-8.618-1.114-2.559-2.777-4.938-5.212-7.255-2.728-2.584-5.568-4.401-8.649-5.626-3.083-1.218-6.441-1.854-10.275-1.858-3.063.006-5.601.564-7.911 1.613-2.306 1.058-4.441 2.639-6.526 5.006-2.154 2.458-3.775 5.087-4.954 8.004-1.14 2.831-1.854 5.957-2.123 9.465.197 3.7.304 7.395.304 11.084.002 21.924-3.495 43.61-10.451 64.944-8.173 25.088-20.618 47.865-37.242 68.158-15.938 20.39-34.888 37.623-56.741 51.602-21.871 13.987-45.667 23.986-71.24 29.946l-17.187 4.007 30.196-52.881.038-.064c1.175-2.009 2.012-3.972 2.563-5.924.55-1.954.819-3.901.82-5.919 0-1.933-.25-3.936-.784-6.055l-.002-.005c-.824-3.257-2.099-5.916-3.837-8.222-1.744-2.302-3.981-4.286-6.941-6.018-1.901-1.108-3.743-1.889-5.562-2.401a20 20 0 0 0-5.481-.76c-2.001.001-4.098.31-6.357.979-3.229.962-5.909 2.35-8.248 4.19-2.332 1.844-4.35 4.165-6.104 7.155l-48.326 83.074c-1.372 2.39-2.357 4.728-3.004 7.043a25.7 25.7 0 0 0-.964 6.972c0 2.268.294 4.59.914 7.019.955 3.713 2.452 6.785 4.525 9.473 2.078 2.682 4.765 5.012 8.293 7.035l.031.018 84.004 49.288c1.9 1.108 3.743 1.889 5.562 2.401s3.62.759 5.481.76c2.001-.001 4.098-.31 6.357-.979 3.229-.962 5.909-2.35 8.248-4.19 2.334-1.846 4.353-4.169 6.109-7.162l.018-.031.016-.026c3.357-5.637 5.241-11.292 5.836-17.232q.084-.856.083-1.57c-.002-1.407-.218-2.381-.496-3.084-.29-.706-.62-1.189-1.192-1.729-.384-.354-.892-.724-1.595-1.094l-.114-.06-36.736-20.951 16.695-5.327c27.787-8.868 53.345-21.654 76.78-38.404 23.431-16.756 43.886-36.82 61.436-60.279 17.518-23.799 30.771-49.612 39.82-77.551 7.976-24.635 11.955-49.681 11.957-75.253M223.593 485.697c-.945-3.279-2.349-6.099-4.256-8.641-1.886-2.506-4.286-4.755-7.346-6.781-34.962-19.714-63.085-46.899-84-81.209-10.522-17.248-18.446-35.343-23.724-54.222-5.28-18.879-7.913-38.535-7.912-58.892 0-11.546.922-22.909 2.77-34.073a220 220 0 0 1 8.121-32.975l5.304-16.101 29.001 48.932.059.108c1.777 3.228 3.787 5.634 6.032 7.449 2.253 1.809 4.762 3.074 7.816 3.871 2.013.519 3.951.767 5.874.767a23.2 23.2 0 0 0 6.123-.834c2.076-.565 4.212-1.429 6.429-2.642 3.22-1.769 5.573-3.756 7.313-5.955 1.734-2.208 2.91-4.655 3.608-7.664l.001-.005c.429-1.868.633-3.656.633-5.403a22 22 0 0 0-.858-6.097c-.578-2.029-1.458-4.087-2.696-6.202L133.501 135.4c-2.033-3.533-4.388-6.269-7.111-8.418-2.729-2.143-5.854-3.729-9.607-4.79-2.596-.728-5.073-1.065-7.503-1.066a24.5 24.5 0 0 0-6.639.924c-2.212.622-4.456 1.565-6.756 2.88l-84.328 48.872c-2.737 1.719-4.889 3.691-6.625 5.997-1.74 2.323-3.078 5.006-4.016 8.233-.627 2.169-.915 4.206-.916 6.182.001 1.847.253 3.648.775 5.48.52 1.821 1.313 3.677 2.432 5.596 3.307 5.499 7.405 9.628 12.554 12.751l.004.002c1.375.832 2.596 1.384 3.633 1.716 1.041.333 1.89.453 2.617.454 1.092-.012 1.966-.221 3.058-.793l36.708-20.808-5.046 17.987c-2.63 9.369-4.514 18.989-5.654 28.876q-1.728 15.008-1.727 29.474C49.37 324.121 61.603 369.625 86.19 412c12.304 21.186 26.773 40.007 43.428 56.529 16.657 16.52 35.505 30.746 56.612 42.706l.249.141.241.161c2.131 1.427 4.228 2.44 6.331 3.109 2.105.666 4.223.997 6.465.998 1.99 0 4.05-.238 6.228-.762 3.65-.882 6.607-2.263 9.126-4.13 2.513-1.874 4.632-4.262 6.444-7.416l.023-.039.014-.024c1.116-1.907 1.906-3.761 2.426-5.596.519-1.837.772-3.658.773-5.543-.001-2.038-.302-4.162-.955-6.435z"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h600v600H0z"/></clipPath></defs></svg></div><span class="tag">Around 2 months</span></div>
+        <h3>Review and decide</h3>
+        <p>If results are strong, stay on Option 1. If they aren't effective, move to Option 2. It filters the available product universe earlier, during selection, so every pick is already in the customer's catalogue.</p>
+        <div class="outcomes">
+          <span class="l">Working well?</span><span class="tag lf">Stay on Option 1</span>
+          <span class="l">Not effective?</span><span class="tag bl">Move to Option 2</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="assure">
+      <div class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><path fill="#08251a" d="M245.74 383.314c5.58 5.692 12.15 8.583 19.53 8.583s13.95-2.891 19.5-8.563l141.46-139.369.07-.07c4.52-4.661 6.81-10.153 6.81-16.325 0-6.563-2.27-11.925-6.74-15.936-4.54-4.071-10.05-6.022-16.42-5.842-6.35.2-11.87 2.441-15.96 6.482L266.95 337.718l-60.57-59.811c-4.34-4.461-10.04-6.822-16.47-6.822s-12.29 2.261-16.97 6.692c-4.74 4.322-7.15 9.814-7.15 16.346 0 6.182 2.32 11.814 6.93 16.756l73.03 72.435z"/><path fill="#08251a" d="M511.05 74.296 317.83 3.451C311.58 1.161 305.58 0 300 0s-11.58 1.16-17.83 3.451L89.06 74.256l-.12.04c-9.64 3.811-17.63 10.113-23.78 18.787C59 101.956 56 111.519 56 122.323v145.691c0 71.945 20.49 139.289 60.89 200.17 40.34 60.781 96.14 104.036 165.83 128.545 2.98 1.27 5.65 2.111 8.37 2.611 1.51.3 3.03.52 4.55.66h8.6c1.51-.15 3.06-.36 4.65-.66a36.7 36.7 0 0 0 8.45-2.631c69.67-24.519 125.44-67.754 165.77-128.525C523.52 407.463 544 340.119 544 268.014V122.323c0-10.824-3.09-20.667-9.19-29.27-6.12-8.633-14.11-14.936-23.76-18.747zm-212.63-28.38.46-.2s.27-.11 1.12-.11 1.11.11 1.12.11l.23.11 193.18 71.665c1.02.39 1.83.98 2.4 1.751.64 1.02.91 1.82.91 2.751v146.001c0 65.903-18.84 126.354-56 179.703l-.04.06c-36.51 52.608-84.24 88.891-141.88 107.847-57.31-18.706-105.05-55.009-141.9-107.917-37.16-53.339-56-113.8-56-179.703V122.003c0-.981.28-1.871.85-2.671.58-.821 1.41-1.431 2.45-1.831z"/></svg></div>
+      <p><b>Whichever option you choose:</b> your Restriction Groups are always honoured, and every visitor gets recommendations that match their own custom catalogue.</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="flexcard"><div class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><g fill="#08251a" clip-path="url(#a)"><path d="M541.104 0H58.895C26.503 0 0 26.503 0 58.896v482.208C0 573.497 26.503 600 58.896 600h482.208C573.497 600 600 573.497 600 541.104V58.896C600 26.503 573.497 0 541.104 0M553 541.104c0 6.448-5.448 11.896-11.896 11.896H58.895C52.448 553 47 547.552 47 541.104V58.896C47 52.448 52.448 47 58.895 47h482.209C547.552 47 553 52.448 553 58.896z"/><path d="M451.284 211.514v-.077a23.6 23.6 0 0 0-1.955-9.424l-.05-.112c-1.303-2.957-3.237-5.682-5.656-8.106l-.079-.079c-2.418-2.415-5.157-4.344-8.13-5.629l.006.002-.007-.003-.007-.003c-2.953-1.285-6.194-1.94-9.462-1.944h-.078l-.277.001h.003l-.017.001c-3.315.031-6.581.696-9.556 1.986l-.006.003-.007.003c-2.983 1.285-5.73 3.211-8.13 5.617l-1.062-1.059 1.06 1.061-160.245 160.244-65.91-66.189.006.006-.023-.023-.009-.009-.012-.012-.018-.018c-2.448-2.449-5.204-4.405-8.197-5.713l-.008-.003c-2.957-1.302-6.205-1.97-9.483-1.974h-.141a23.65 23.65 0 0 0-9.419 1.953l-.108.047c-2.977 1.311-5.72 3.26-8.156 5.699l-.012.012c-2.451 2.449-4.412 5.215-5.727 8.218l-.382-.166.379.171v.002c-1.319 2.989-1.999 6.271-2.015 9.582v.042l-.001.125v.087c.003 3.205.626 6.372 1.85 9.266l.076.176c1.263 2.938 3.158 5.642 5.53 8.011l.001.002.152.151.005.007 81.923 81.923.004.003.034.033.038.038c2.698 2.699 5.745 4.842 9.047 6.267l.013.006c3.269 1.42 6.86 2.143 10.5 2.145h.112c3.641-.002 7.23-.725 10.5-2.145l.005-.002.007-.003c3.291-1.421 6.328-3.554 9.019-6.24l176.377-176.194c2.453-2.45 4.411-5.21 5.721-8.206l.004-.01a23.6 23.6 0 0 0 1.974-9.469l-.001-.074z"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h600v600H0z"/></clipPath></defs></svg></div><div><div class="term">Either option works</div><p>Both are fully supported for Configured Commerce. Choose the one that fits your catalogue today.</p></div></div>
+      <div class="flexcard"><div class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><path fill="#08251a" d="M560.781 200.825C534.692 173.739 502.283 160 464.435 160c-14.75 0-29.38 2.624-43.479 7.791-14.25 5.227-27.089 13.308-38.149 24.022L188.134 375.112c-7.49 6.459-15.81 11.355-24.749 14.56a83.7 83.7 0 0 1-28.25 4.906c-25.739 0-46.698-9.142-64.077-27.958-17.54-18.985-26.06-41.085-26.06-67.571s8.56-47.685 26.17-66.21c17.509-18.425 38.428-27.377 63.967-27.377 9.9 0 19.53 1.652 28.62 4.906 8.909 3.195 17.069 8.181 24.259 14.83l62.248 59.051 31.979-31.503-65.088-60.933c-11.23-10.704-24.109-18.785-38.289-24.002a125.8 125.8 0 0 0-43.709-7.801c-37.588 0-69.877 13.739-95.966 40.845C12.819 228.253 0 260.356 0 298.999c0 38.642 13.1 71.917 38.949 99.385 25.619 27.226 57.468 41.215 94.707 41.586l1.549.02c14.73 0 29.38-2.503 43.519-7.42 14.4-5.007 27.339-12.858 38.429-23.322l195.013-183.639a76.8 76.8 0 0 1 24.229-14.93c9.04-3.475 18.49-5.227 28.07-5.227 25.389 0 46.348 8.952 64.077 27.377 17.79 18.495 26.439 40.124 26.439 66.13s-8.579 48.606-26.229 67.601c-17.509 18.846-38.538 28.008-64.287 28.008-9.7 0-19.35-1.622-28.67-4.806-8.989-3.064-16.869-7.911-23.499-14.46l-61.598-59.511-31.549 31.864 63.668 61.143.15.14c11.09 10.164 23.889 17.974 38.049 23.221 14.059 5.197 28.679 7.841 43.438 7.841 37.879 0 70.308-13.999 96.397-41.596C586.83 370.916 600 337.461 600 298.979s-13.19-71.117-39.199-98.134z"/></svg></div><div><div class="term">Switching is additive</div><p>Option 2 builds on Option 1. You add feed, tracking and widget-filter changes, and your Restriction Groups stay exactly as they are.</p></div></div>
+      <div class="flexcard"><div class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><path fill="#08251a" d="M128.178 600q-24.123 0-40.647-16.493Q71 567.007 71 542.928V259.196q0-24.222 16.53-40.643 16.525-16.43 40.648-16.429h33.141v-62.751q0-58.393 40.347-98.887Q242.013.001 300 0q57.98 0 98.334 40.486 40.347 40.494 40.347 98.887v62.751h33.141q24.123 0 40.647 16.429Q529 234.973 529 259.196v283.732q0 24.078-16.531 40.579Q495.945 600 471.822 600zm0-48.279h343.644q3.857 0 6.333-2.472 2.476-2.47 2.476-6.321V259.196q0-3.85-2.476-6.322-2.476-2.47-6.333-2.471H128.178q-3.856 0-6.333 2.471-2.476 2.472-2.476 6.322v283.732q0 3.85 2.476 6.321 2.477 2.472 6.333 2.472m211.303-110.244q16.23-16.143 16.23-38.951 0-22.365-16.387-39.236-16.389-16.879-39.481-16.879-23.094 0-39.324 16.95-16.23 16.958-16.23 39.551 0 22.6 16.387 38.65 16.389 16.058 39.481 16.058 23.094 0 39.324-16.143m-129.8-239.353h180.638v-62.751q0-37.88-26.249-64.486-26.25-26.615-64.084-26.615-37.842 0-64.07 26.615-26.235 26.607-26.235 64.486z"/></svg></div><div><div class="term">Protected throughout</div><p>The storefront restriction check stays on before, during and after any switch, so restricted products are never shown.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUSTOMER EXAMPLES ============ -->
+<section id="customers">
+  <div class="wrap">
+    <div class="eyebrow">In practice</div>
+    <h2>Customer examples</h2>
+    <p class="lede" style="margin-bottom:28px">Two customers with complex restrictions, one on each option. In both cases, every visitor only sees recommendations from their own catalogue.</p>
+    <div class="grid g2">
+
+      <div class="cust">
+        <div class="cust-head">
+          <div class="icon o1bg"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><g clip-path="url(#a)"><path fill="#08251a" d="M541.104 112.599H436.783V57.637a57.4 57.4 0 0 0-4.563-22.444 57.95 57.95 0 0 0-20.834-25.302A57.3 57.3 0 0 0 379.175 0h-158.35a57.3 57.3 0 0 0-22.432 4.565 57.93 57.93 0 0 0-25.289 20.845 57.4 57.4 0 0 0-9.887 32.227v54.962H58.896C26.503 112.599 0 139.116 0 171.524v369.551C0 573.484 26.503 600 58.896 600h482.208C573.497 600 600 573.484 600 541.075V171.524c0-32.408-26.503-58.925-58.896-58.925M210.217 57.637c.004-1.481.291-2.798.821-4.057.789-1.877 2.198-3.586 3.927-4.75a10.5 10.5 0 0 1 2.762-1.337 10.3 10.3 0 0 1 3.098-.47h158.349c1.481.004 2.797.29 4.055.821 1.876.79 3.584 2.2 4.748 3.93a10.6 10.6 0 0 1 1.337 2.762c.303.975.467 1.988.468 3.1V112.6H210.217zM553 541.075c0 6.451-5.448 11.901-11.896 11.901H58.896c-6.448 0-11.896-5.45-11.896-11.901V343.372h172.79v21.221a35.4 35.4 0 0 0 2.817 13.855 35.6 35.6 0 0 0 12.81 15.562 35.4 35.4 0 0 0 19.873 6.101h89.421a35.4 35.4 0 0 0 13.848-2.82 35.6 35.6 0 0 0 20.038-22.12 35.4 35.4 0 0 0 1.614-10.578v-21.221H553zM266.789 286.633h66.422v66.454h-66.422zm113.422 9.715v-21.221a35.45 35.45 0 0 0-2.818-13.855 35.6 35.6 0 0 0-12.81-15.562 35.4 35.4 0 0 0-19.872-6.101H255.29a35.4 35.4 0 0 0-13.849 2.82 35.6 35.6 0 0 0-20.038 22.12 35.4 35.4 0 0 0-1.613 10.578v21.221H47V171.524c0-6.451 5.448-11.901 11.896-11.901h482.208c6.448 0 11.896 5.45 11.896 11.901v124.824z"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h600v600H0z"/></clipPath></defs></svg></div>
+          <div>
+            <div class="tags" style="margin-bottom:0"><span class="tag lf">Option 1</span><span class="tag">Configured Commerce</span></div>
+            <h3>Complex Restriction Group distributor on Configured Commerce</h3>
+          </div>
+        </div>
+        <div class="row"><div class="eyebrow">The situation</div><p>A B2B distributor with 60+ Restriction Groups, including account-specific "Show Only" catalogues and Hide rules for brands and product lines, all maintained in Configured Commerce. They wanted AI recommendations without rebuilding those rules anywhere else.</p></div>
+        <div class="row"><div class="eyebrow">The approach</div><p>The default Configured Commerce + Product Recommendations integration, with the <code>Export Products RSS Feed</code> job scheduled. Widgets were set to request more products than each carousel displays, so there were still enough products to recommend after filtering.</p></div>
+        <div class="row honour"><div class="eyebrow">How restrictions are honoured</div><p>Every recommended product passes through the V2 Products API, where <code>ProcessProductRestrictions</code> removes anything the signed-in buyer can't see. Their Restriction Groups remain the single source of truth.</p></div>
+        <div class="docs" style="margin-top:0">
+          <a class="doc" href="https://docs.optimizely.com/configured-commerce/docs/configured-commerce-product-recommendations" target="_blank" rel="noopener noreferrer">Configured Commerce + Product Recommendations</a>
+          <a class="doc" href="https://docs.optimizely.com/configured-commerce/docs/catalog-pipelines" target="_blank" rel="noopener noreferrer">Catalog pipelines</a>
+        </div>
+      </div>
+
+      <div class="cust">
+        <div class="cust-head">
+          <div class="icon o2bg"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600"><g fill="#08251a" clip-path="url(#a)"><path d="M576.371 182.968q-23.637-54.741-64.145-95.234t-95.273-64.113Q362.186 0 299.945 0c-41.495 0-80.482 7.876-116.977 23.63q-54.741 23.636-95.234 64.144t-64.113 95.273Q.001 237.813 0 300.055c0 41.495 7.876 80.482 23.629 116.977q23.637 54.741 64.145 95.234t95.273 64.113q54.767 23.62 117.008 23.621c41.495 0 80.482-7.876 116.976-23.629q54.743-23.637 95.235-64.144 40.492-40.509 64.113-95.274 23.62-54.766 23.621-117.008c0-41.495-7.876-80.482-23.629-116.977m-97.16 296.243q-73.422 73.42-179.211 73.42t-179.211-73.42Q47.369 405.79 47.369 300t73.42-179.211Q194.211 47.369 300 47.369t179.211 73.42q73.42 73.422 73.42 179.211t-73.42 179.211"/><path d="M274.724 466.8c.411.057.721.432.721.873v20.118c0 14.993 12.197 27.191 27.19 27.191 14.992 0 27.19-12.198 27.19-27.191V467.58c0-.437.337-.808.803-.884 28.546-4.631 52.929-16.061 70.512-33.053 18.668-18.04 28.536-41.446 28.536-67.687 0-48.415-31.303-80.596-90.525-93.064l-8.599-1.593a.89.89 0 0 1-.727-.875v-82.649c0-.591.522-.906.9-.906l.348.078c14.37 6.322 24.614 17.103 29.625 31.177 3.817 10.719 14.084 17.92 25.55 17.92h6.604c9.076 0 17.225-4.286 22.36-11.759 5.102-7.427 6.211-16.9 2.968-25.34-14.29-37.186-44.607-61.123-87.671-69.222-.39-.074-.684-.445-.684-.863v-16.651c0-14.993-12.197-27.19-27.19-27.19s-27.19 12.197-27.19 27.19v15.082c0 .439-.309.813-.718.871-59.295 8.321-99.133 48.848-99.133 100.844 0 46.056 27.989 75.364 83.189 87.108l15.955 3.339a.894.894 0 0 1 .707.871v90.084c0 .548-.472.887-.909.887l-.261-.036c-21.468-5.696-35.7-18.566-42.301-38.25-3.654-10.893-13.966-18.212-25.663-18.212h-8.707a27.34 27.34 0 0 0-22.291 11.558c-5.123 7.251-6.369 16.182-3.419 24.504 14.842 41.865 51.36 68.834 102.83 75.941m.721-283.276v75.636c0 .55-.457.891-.88.891l-.155-.014c-28.659-5.374-39.854-15.491-39.854-36.07 0-19.43 15.228-35.256 39.742-41.302l.241-.031c.435 0 .906.34.906.89m54.38 227.353v-78.93c0-.538.445-.899.861-.899l.193.023c28.038 6.525 38.462 17.097 38.462 39.009 0 11.793-4.999 32.889-38.474 41.675l-.199.027c-.399 0-.843-.372-.843-.905"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h600v600H0z"/></clipPath></defs></svg></div>
+          <div>
+            <div class="tags" style="margin-bottom:0"><span class="tag bl">Option 2</span><span class="tag">Commerce Connect</span></div>
+            <h3>Complex Restriction Group customer on Commerce Connect</h3>
+          </div>
+        </div>
+        <div class="row"><div class="eyebrow">The situation</div><p>A business on Optimizely Commerce Connect with complex, customer-specific catalogue restrictions. Option 1 relies on the Configured Commerce storefront, so the custom route is the way forward.</p></div>
+        <div class="row"><div class="eyebrow">The approach</div><p>The catalogue export (the <code>Export Product Feed</code> job, which can be customised through <code>ICatalogFeedJob</code>) tags each product with <code>&lt;p:b2bExtension&gt;</code> segment IDs. Tracking passes each signed-in customer's <code>customerId</code> and <code>segmentIds</code>, and Code Mode Advanced Filters on each widget match the two.</p></div>
+        <div class="row honour"><div class="eyebrow">How restrictions are honoured</div><p>Restrictions are applied inside Product Recommendations during selection, so every pick is already in the buyer's catalogue. Commerce Connect's own server-side visibility check stays on as the final safeguard.</p></div>
+        <div class="docs" style="margin-top:0">
+          <a class="doc" href="https://docs.optimizely.com/commerce-connect-15/docs/export-your-catalog-to-optimizely-product-recommendations" target="_blank" rel="noopener noreferrer">Commerce Connect: export your catalogue</a>
+          <a class="doc" href="https://docs.optimizely.com/commerce-connect-15/docs/track-and-recommend" target="_blank" rel="noopener noreferrer">Commerce Connect: track and recommend</a>
+          <a class="doc" href="https://docs.optimizely.com/product-recommendations/docs/advanced-filters-for-widget-algorithms" target="_blank" rel="noopener noreferrer">Advanced filters</a>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -567,6 +682,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <li><a href="https://docs.optimizely.com/product-recommendations/docs/common-elements" target="_blank" rel="noopener noreferrer">Common elements</a><span>The customer object, customerId and segmentIds.</span></li>
           <li><a href="https://docs.optimizely.com/product-recommendations/docs/json-variable-tracking-format" target="_blank" rel="noopener noreferrer">JSON variable tracking format</a><span>Where to add the customer element in page tracking.</span></li>
           <li><a href="https://docs.optimizely.com/product-recommendations/docs/advanced-filters-for-widget-algorithms" target="_blank" rel="noopener noreferrer">Advanced filters for widget algorithms</a><span>Code Mode syntax, including u.marketsegment and r.marketsegment.</span></li>
+          <li><a href="https://docs.optimizely.com/commerce-connect-15/docs/export-your-catalog-to-optimizely-product-recommendations" target="_blank" rel="noopener noreferrer">Commerce Connect: export your catalogue</a><span>The Export Product Feed job and how to customise it.</span></li>
+          <li><a href="https://docs.optimizely.com/commerce-connect-15/docs/track-and-recommend" target="_blank" rel="noopener noreferrer">Commerce Connect: track and recommend</a><span>Tracking, retrieving recommendations and real-time filtering.</span></li>
         </ul>
       </div>
     </div>
